@@ -19,6 +19,7 @@ import {
   Coronavirus,
   LocalHospital,
   Shield,
+  HealthAndSafety,
 } from '@mui/icons-material';
 import Link from 'next/link';
 
@@ -114,12 +115,12 @@ export default function DoencasPreveniveis() {
   };
 
   return (
-    <Box sx={{ minHeight: '100vh', bgcolor: '#fffef0' }}>
+    <Box sx={{ minHeight: '100vh', bgcolor: 'white' }}>
       {/* Header */}
       <Box
         sx={{
           background: 'linear-gradient(135deg, #f9a825 0%, #fdd835 100%)',
-          color: '#333',
+          color: 'white',
           py: 8,
           position: 'relative',
           overflow: 'hidden',
@@ -131,30 +132,32 @@ export default function DoencasPreveniveis() {
             href="/"
             startIcon={<ArrowBack />}
             sx={{
-              color: '#333',
+              color: 'white',
               mb: 3,
               '&:hover': {
-                bgcolor: 'rgba(0,0,0,0.05)',
+                bgcolor: 'rgba(255,255,255,0.1)',
               },
             }}
           >
             Voltar para Home
           </Button>
-          <Typography
-            variant="h2"
-            component="h1"
-            gutterBottom
-            sx={{
-              fontWeight: 700,
-              fontSize: { xs: '2rem', md: '3rem' },
-            }}
-          >
-            Doenças Preveníveis por Vacinas
-          </Typography>
+          <Box display="flex" alignItems="center" mb={2}>
+            <HealthAndSafety sx={{ fontSize: 60, mr: 2 }} />
+            <Typography
+              variant="h2"
+              component="h1"
+              sx={{
+                fontWeight: 700,
+                fontSize: { xs: '2rem', md: '3rem' },
+              }}
+            >
+              Doenças Preveníveis por Vacinas
+            </Typography>
+          </Box>
           <Typography
             variant="h5"
             sx={{
-              opacity: 0.9,
+              opacity: 0.95,
               maxWidth: '800px',
               fontSize: { xs: '1.1rem', md: '1.3rem' },
             }}
@@ -206,7 +209,7 @@ export default function DoencasPreveniveis() {
 
         <Grid container spacing={3} justifyContent="center">
           {doencas.map((doenca, index) => (
-            <Grid size={{xs:12, sm:6, md:4}} key={index} sx={{ display: 'flex', justifyContent: 'center' }}>
+             <Grid size ={{xs:12, sm:6, md:4}} key={index} sx={{ display: 'flex', justifyContent: 'center' }}>
               <Card
                 sx={{
                   width: '100%',
@@ -301,7 +304,7 @@ export default function DoencasPreveniveis() {
             </Typography>
 
             <Grid container spacing={4}>
-            <Grid size ={{xs:12, md:6}}>
+             <Grid size ={{xs:12, md:6}}>
                 <Typography
                   variant="h6"
                   gutterBottom

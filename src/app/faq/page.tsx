@@ -196,9 +196,9 @@ export default function PerguntasFrequentes() {
           }}
         >
           <Typography variant="body1" sx={{ fontSize: '1.1rem', lineHeight: 1.8, color: '#333' }}>
-            A vacinação é um dos temas mais importantes para a saúde pública, mas também gera muitas 
-            dúvidas. Reunimos aqui as perguntas mais frequentes sobre vacinas, organizadas por categoria, 
-            com respostas baseadas em evidências científicas e informações oficiais. Se você não encontrar 
+            A vacinação é um dos temas mais importantes para a saúde pública, mas também gera muitas
+            dúvidas. Reunimos aqui as perguntas mais frequentes sobre vacinas, organizadas por categoria,
+            com respostas baseadas em evidências científicas e informações oficiais. Se você não encontrar
             a resposta para sua dúvida, procure um profissional de saúde qualificado.
           </Typography>
         </Paper>
@@ -213,56 +213,63 @@ export default function PerguntasFrequentes() {
           Categorias de Perguntas
         </Typography>
 
-        <Grid container spacing={3} sx={{ mb: 6 }}>
+        <Box
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'stretch',
+            flexWrap: 'wrap',
+            gap: 2,
+            mb: 6,
+          }}
+        >
           {categorias.map((categoria, index) => (
-            <Grid size ={{xs:12, sm:6, md:4}} key={index} sx={{ display: 'flex', justifyContent: 'center' }}>
-            
-              <Paper
-                elevation={3}
+            <Paper
+              key={index}
+              elevation={3}
+              sx={{
+                flex: '1 1 calc(20% - 16px)', // 5 cards por linha com espaçamento
+                minWidth: 180, // impede de ficar minúsculo em telas menores
+                aspectRatio: '1 / 1', // mantém formato quadradinho bonito
+                p: 3,
+                borderRadius: 3,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                textAlign: 'center',
+                bgcolor: categoria.cor,
+                color: 'white',
+                transition: 'all 0.3s ease',
+                cursor: 'pointer',
+                '&:hover': {
+                  transform: 'translateY(-8px)',
+                  boxShadow: '0 12px 24px rgba(171,2,209,0.4)',
+                },
+              }}
+              onClick={() => {
+                const element = document.getElementById(`categoria-${index}`);
+                element?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+            >
+              <Box sx={{ mb: 1 }}>{categoria.icon}</Box>
+              <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                {categoria.nome}
+              </Typography>
+              <Chip
+                label={`${categoria.perguntas.length} perguntas`}
+                size="small"
                 sx={{
-                  width: '100%',
-                  maxWidth: 280,
-                  minHeight: 160,
-                  maxHeight: 160,
-                  p: 3,
-                  borderRadius: 3,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  textAlign: 'center',
-                  bgcolor: categoria.cor,
+                  mt: 1,
+                  bgcolor: 'rgba(255,255,255,0.2)',
                   color: 'white',
-                  transition: 'all 0.3s ease',
-                  cursor: 'pointer',
-                  '&:hover': {
-                    transform: 'translateY(-8px)',
-                    boxShadow: '0 12px 24px rgba(171,2,209,0.4)',
-                  },
+                  fontWeight: 500,
                 }}
-                onClick={() => {
-                  const element = document.getElementById(`categoria-${index}`);
-                  element?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }}
-              >
-                <Box sx={{ mb: 1 }}>{categoria.icon}</Box>
-                <Typography variant="h6" sx={{ fontWeight: 600 }}>
-                  {categoria.nome}
-                </Typography>
-                <Chip
-                  label={`${categoria.perguntas.length} perguntas`}
-                  size="small"
-                  sx={{
-                    mt: 1,
-                    bgcolor: 'rgba(255,255,255,0.2)',
-                    color: 'white',
-                    fontWeight: 500,
-                  }}
-                />
-              </Paper>
-            </Grid>
+              />
+            </Paper>
           ))}
-        </Grid>
+        </Box>
+
 
         {/* Perguntas por Categoria */}
         {categorias.map((categoria, catIndex) => (
